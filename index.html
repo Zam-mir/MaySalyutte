@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaySalyutte — Salyut</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#eee;font-family:system-ui,sans-serif}
+  .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;box-sizing:border-box}
+  video{width:100%;max-width:560px;border-radius:12px;background:#05060c}
+  button{font-size:18px;padding:12px 28px;border:0;border-radius:999px;background:#f5c542;color:#111;font-weight:600}
+  a{color:#8ab4ff}
+  small{opacity:.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <video id="v" src="fireworks.mp4" muted loop playsinline preload="auto"></video>
+  <audio id="a" src="music.mp3" loop preload="auto"></audio>
+  <button id="b">▶ Salyutni boshlash</button>
+  <small><a href="https://github.com/Zam-mir/MaySalyutte">Kodni ko‘rish (GitHub)</a></small>
+</div>
+<script>
+  const v = document.getElementById('v'), a = document.getElementById('a'), b = document.getElementById('b');
+  let on = false;
+  b.onclick = async () => {
+    if (!on) {
+      v.currentTime = 0; a.currentTime = 0;
+      try { await Promise.all([v.play(), a.play()]); } catch (e) { console.error(e); }
+      b.textContent = '⏸ To‘xtatish'; on = true;
+    } else {
+      v.pause(); a.pause(); b.textContent = '▶ Davom ettirish'; on = false;
+    }
+  };
+  // Video qayta boshlanganda musiqa ham boshidan boshlansin
+  v.addEventListener('seeked', () => { if (v.currentTime < .2) a.currentTime = 0; });
+</script>
+</body>
+</html>
